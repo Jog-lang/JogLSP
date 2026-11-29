@@ -505,7 +505,7 @@ def main() -> int:
             },
             as_request=False,
         )
-        time.sleep(0.35)
+        time.sleep(0.55)  # diag debounce is 500ms on the Zig server
         # nudge the server poll loop with a no-op request
         pid = lsp.send(
             "textDocument/hover",

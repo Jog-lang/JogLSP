@@ -19,11 +19,13 @@ function withExeSuffix(basePath) {
 
 function resolveServerExecutable(extensionPath, configured) {
   const bundled = path.join(extensionPath, "bin", "server");
-  const checkout = path.resolve(extensionPath, "..", "..", "server", "out", "server");
+  const zigOut = path.resolve(extensionPath, "..", "..", "server", "zig-out", "bin", "server");
+  const legacyOut = path.resolve(extensionPath, "..", "..", "server", "out", "server");
   return firstExisting([
     configured,
     ...withExeSuffix(bundled),
-    ...withExeSuffix(checkout),
+    ...withExeSuffix(zigOut),
+    ...withExeSuffix(legacyOut),
   ]);
 }
 

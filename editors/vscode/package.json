@@ -1,7 +1,7 @@
 {
   "name": "jog",
   "displayName": "Jog",
-  "description": "Syntax highlighting and diagnostics for Jog",
+  "description": "Jog language support: highlighting, diagnostics, hover, go-to-definition, completion, symbols, references, and rename",
   "version": "0.0.1",
   "publisher": "jog",
   "engines": {
@@ -41,17 +41,17 @@
         "jog.serverPath": {
           "type": "string",
           "default": "",
-          "description": "Path to the Jog language server executable. Empty uses the bundled bin/server (or server.exe), then server/out/server in the JogLSP checkout."
+          "description": "Path to the Jog language server executable. Empty uses the bundled bin/server (or server.exe), then server/zig-out/bin/server in the JogLSP checkout."
         },
         "jog.compilerPath": {
           "type": "string",
           "default": "",
-          "description": "Path to JogCompiler v2 jog (or jog-v2). User/workspace settings win, then JOG, then ~/.local/bin/jog-v2, then sibling JogCompiler-v2 zig-out, then PATH. The v2 language server runs jog check --diag=json and serves concurrency-aware hover/completion."
+          "description": "Path to JogCompiler v2 jog (or jog-v2). User/workspace settings win, then JOG, then ~/.local/bin/jog-v2, then sibling JogCompiler-v2 / jogcompiler zig-out, then PATH. Used for jog check --diag=json and jog ide (hover/definition/complete/refs)."
         },
         "jog.root": {
           "type": "string",
           "default": "",
-          "description": "Optional JOG_ROOT. v2 diagnostics do not require std/ next to the binary yet; kept for forward compatibility."
+          "description": "Optional JOG_ROOT so the server can resolve std/ and core/ for hover and go-to-definition."
         }
       }
     }
