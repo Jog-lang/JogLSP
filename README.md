@@ -54,3 +54,14 @@ cd server
 zig build
 JOG_LSP_SMOKE=$JOG JOG_ROOT=<JogCompiler-v2-or-jogcompiler> python3 scripts/smoke_lsp.py
 ```
+
+## Fuzz (P4)
+
+Truncates every `examples/` + `testdata/` `*.jog` under `$JOG_ROOT` / sibling JogCompiler at random offsets and sends each as `didChange`. Gate: no crash; server still answers hover then shutdown/exit.
+
+```
+cd server
+zig build
+JOG_LSP_SMOKE=$JOG JOG_ROOT=<JogCompiler-v2-or-jogcompiler> python3 scripts/fuzz_lsp.py
+# optional: JOG_LSP_FUZZ_SEED=1 JOG_LSP_FUZZ_TRUNCS=3 JOG_LSP_FUZZ_LIMIT=40
+```

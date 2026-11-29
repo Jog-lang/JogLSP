@@ -37,7 +37,7 @@ function activate(context) {
   context.subscriptions.push(output);
 
   if (!server) {
-    vscode.window.showErrorMessage("Jog: language server not found. Build server/out/server (or server.exe) or set jog.serverPath.");
+    vscode.window.showErrorMessage("Jog: language server not found. Build server/zig-out/bin/server (or set jog.serverPath).");
     return;
   }
   if (!jog) {
