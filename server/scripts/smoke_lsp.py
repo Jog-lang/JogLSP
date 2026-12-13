@@ -25,7 +25,11 @@ def _default_compiler_root() -> Path:
     return REPOS / "JogCompiler-v2"
 
 
-COMPILER_ROOT = _default_compiler_root()
+COMPILER_ROOT = (
+    Path(os.environ["JOG_ROOT"]).resolve()
+    if os.environ.get("JOG_ROOT")
+    else _default_compiler_root()
+)
 
 
 def _default_jog() -> str:
