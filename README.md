@@ -65,3 +65,10 @@ zig build
 JOG_LSP_SMOKE=$JOG JOG_ROOT=<JogCompiler-v2-or-jogcompiler> python3 scripts/fuzz_lsp.py
 # optional: JOG_LSP_FUZZ_SEED=1 JOG_LSP_FUZZ_TRUNCS=3 JOG_LSP_FUZZ_LIMIT=40
 ```
+
+## CI
+
+`.github/workflows/ci.yml` (GitHub Actions) builds the Zig server, runs the LSP contract smoke
+(`server/scripts/smoke_lsp.py`) and the editor-box verification (`verify-p2.js`) against a sibling
+JogCompiler v2 build, then packages the VSIX via `vsce`. Local gate: `cd server && zig build &&
+JOG_LSP_SMOKE=$JOG JOG_ROOT=<JogCompiler> python3 scripts/smoke_lsp.py`.
