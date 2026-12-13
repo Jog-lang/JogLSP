@@ -24,7 +24,7 @@ cd editors/vscode
 npm install
 # ensure bin/server exists (copied above)
 npx @vscode/vsce package --allow-missing-repository
-cursor --install-extension jog-0.0.1.vsix --force
+code --install-extension jog-0.0.1.vsix --force
 ```
 
 Settings: `jog.compilerPath` → v2 `jog` (or `jog-v2`). The client still passes that path as argv[1] and sets `JOG`.

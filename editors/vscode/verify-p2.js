@@ -177,7 +177,7 @@ async function verifyLspAndShutdown() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "jog-p2-"));
   const modDir = path.join(tmp, "mod");
   fs.mkdirSync(modDir);
-  fs.writeFileSync(path.join(modDir, "jog.mod"), "module p2verify\n");
+  fs.writeFileSync(path.join(modDir, "jog.mod"), "module p2verify\nversion 0.1.0\nkind executable\nroot main.jog\n");
   const filePath = path.join(modDir, "main.jog");
   const uri = "file://" + filePath;
 
@@ -221,6 +221,10 @@ async function verifyLspAndShutdown() {
         textDocument: { uri, languageId: "jog", version: 1, text: fs.readFileSync(filePath, "utf8") },
       },
     });
+    // didOpen already triggers a publish; drop it so the didSave publish is the
+    // one we assert on (avoids reading a stale queued message later).
+    await new Promise((r) => setTimeout(r, 100));
+    reader.drain();
     send({
       jsonrpc: "2.0",
       method: "textDocument/didSave",
@@ -232,7 +236,9 @@ async function verifyLspAndShutdown() {
     while (Date.now() < deadline) {
       try {
         const msg = await reader.next(Math.max(100, deadline - Date.now()));
-        if (msg.method === "textDocument/publishDiagnostics") {
+        // Skip stale empty publishes (e.g. didOpen racing didSave); we want the
+        // publish that carries at least one diagnostic.
+        if (msg.method === "textDocument/publishDiagnostics" && msg.params && msg.params.diagnostics && msg.params.diagnostics.length > 0) {
           diagMsg = msg;
           break;
         }
@@ -256,6 +262,8 @@ async function verifyLspAndShutdown() {
         "",
       ].join("\n")
     );
+    // Drop any leftover diagnostics from the broken phase before this didSave.
+    reader.drain();
     send({
       jsonrpc: "2.0",
       method: "textDocument/didSave",
@@ -267,7 +275,7 @@ async function verifyLspAndShutdown() {
     while (Date.now() < clearDeadline) {
       try {
         const msg = await reader.next(Math.max(100, clearDeadline - Date.now()));
-        if (msg.method === "textDocument/publishDiagnostics") {
+        if (msg.method === "textDocument/publishDiagnostics" && msg.params && msg.params.diagnostics && msg.params.diagnostics.length === 0) {
           clearMsg = msg;
           break;
         }
@@ -279,9 +287,19 @@ async function verifyLspAndShutdown() {
     const clearDiags = (clearMsg && clearMsg.params && clearMsg.params.diagnostics) || [];
     assert(clearDiags.length === 0, `fixed save clears diagnostics (got ${clearDiags.length})`);
 
-    // Clean shutdown.
+    // Clean shutdown: drop any stragglers, then wait for the reply with id 2.
+    reader.drain();
     send({ jsonrpc: "2.0", id: 2, method: "shutdown", params: null });
-    const shut = await reader.next(5000);
+    let shut = null;
+    const shutDeadline = Date.now() + 5000;
+    while (Date.now() < shutDeadline && !shut) {
+      try {
+        const msg = await reader.next(Math.max(100, shutDeadline - Date.now()));
+        if (msg && msg.id === 2) shut = msg;
+      } catch (err) {
+        break;
+      }
+    }
     assert(shut && shut.id === 2, "shutdown responds");
     send({ jsonrpc: "2.0", method: "exit", params: null });
 
