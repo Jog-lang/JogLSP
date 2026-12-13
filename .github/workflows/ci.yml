@@ -16,16 +16,16 @@ jobs:
         with:
           version: 0.14.1
 
-      # The server spawns v2 `jog` for diagnostics — build JogCompiler v2 as a sibling.
-      - name: Checkout JogCompiler v2
+      # The server spawns v2 `jog` for diagnostics — build JogCompiler v2 in the workspace.
+      - name: Checkout JogCompiler v2 (sibling build dep)
         uses: actions/checkout@v4
         with:
           repository: Jog-lang/JogCompiler
           ref: v2
-          path: ../JogCompiler
+          path: JogCompiler
 
       - name: Build JogCompiler v2 (bindgen off)
-        working-directory: ../JogCompiler
+        working-directory: JogCompiler
         run: zig build -Dbindgen=false
 
       - name: Build server
@@ -38,14 +38,14 @@ jobs:
       - name: LSP smoke (diagnostics/hover/goto contract)
         working-directory: server
         env:
-          JOG_LSP_SMOKE: ${{ github.workspace }}/../JogCompiler/zig-out/bin/jog
-          JOG_ROOT: ${{ github.workspace }}/../JogCompiler
+          JOG_LSP_SMOKE: ${{ github.workspace }}/JogCompiler/zig-out/bin/jog
+          JOG_ROOT: ${{ github.workspace }}/JogCompiler
         run: python3 scripts/smoke_lsp.py
 
       - name: Editor box verify (verify-p2)
         working-directory: editors/vscode
         env:
-          JOG: ${{ github.workspace }}/../JogCompiler/zig-out/bin/jog
+          JOG: ${{ github.workspace }}/JogCompiler/zig-out/bin/jog
         run: node verify-p2.js
 
       - name: Package VSIX
