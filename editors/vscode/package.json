@@ -1,17 +1,19 @@
 {
   "name": "jog",
   "displayName": "Jog",
-  "description": "Jog language support: highlighting, diagnostics, hover, go-to-definition, completion, symbols, references, and rename",
+  "description": "Jog language support: highlighting, diagnostics, hover, go-to-definition, completion, symbols, references, rename, tasks, and tests",
   "version": "0.0.1",
   "publisher": "jog",
   "engines": {
     "vscode": "^1.85.0"
   },
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Other"
   ],
   "activationEvents": [
-    "onLanguage:jog"
+    "onLanguage:jog",
+    "workspaceContains:**/*.test.jog"
   ],
   "main": "./extension.js",
   "contributes": {
@@ -48,13 +50,69 @@
           "default": "",
           "description": "Path to JogCompiler v2 jog (or jog-v2). User/workspace settings win, then JOG, then ~/.local/bin/jog-v2, then sibling JogCompiler-v2 / jogcompiler zig-out, then PATH. Used for jog check --diag=json and jog ide (hover/definition/complete/refs)."
         },
+        "jog.jogBuildPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the jog-build executable used for `deps --flags` (module resolution for .jogz requires). Empty uses JOG_BUILD, then ~/.local/bin/jog-build, then a sibling JogBuild checkout, then PATH."
+        },
         "jog.root": {
           "type": "string",
           "default": "",
           "description": "Optional JOG_ROOT so the server can resolve std/ and core/ for hover and go-to-definition."
         }
       }
-    }
+    },
+    "commands": [
+      {
+        "command": "jog.check",
+        "title": "Jog: Check"
+      },
+      {
+        "command": "jog.build",
+        "title": "Jog: Build"
+      },
+      {
+        "command": "jog.buildAndRun",
+        "title": "Jog: Build & Run"
+      },
+      {
+        "command": "jog.test",
+        "title": "Jog: Run All Tests"
+      },
+      {
+        "command": "jog.restartServer",
+        "title": "Jog: Restart Language Server"
+      },
+      {
+        "command": "jog.showOutput",
+        "title": "Jog: Show Output"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "jog",
+        "required": [
+          "command"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "enum": [
+              "build",
+              "check",
+              "test"
+            ],
+            "description": "Jog toolchain command"
+          }
+        }
+      }
+    ],
+    "snippets": [
+      {
+        "language": "jog",
+        "path": "./snippets/jog.json"
+      }
+    ]
   },
   "dependencies": {
     "vscode-languageclient": "^9.0.1"

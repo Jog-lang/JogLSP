@@ -1,0 +1,72 @@
+{
+  "fn": {
+    "prefix": "fn",
+    "body": "fn ${1:name}(${2:params}): ${3:Ret} {\n\t$0\n}",
+    "description": "A function with a block body"
+  },
+  "fnexpr": {
+    "prefix": "fnexpr",
+    "body": "fn ${1:name}(${2:params}): ${3:Ret} = $0",
+    "description": "A function with an expression body"
+  },
+  "struct": {
+    "prefix": "struct",
+    "body": "struct ${1:Name} {\n\t${2:field}: ${3:Type}\n}",
+    "description": "A struct type"
+  },
+  "method": {
+    "prefix": "method",
+    "body": "fn ${1:Type}.${2:method}(${3:params}): ${4:Ret} {\n\t$0\n}",
+    "description": "A method on a type"
+  },
+  "test": {
+    "prefix": "test",
+    "body": "@test\nfn ${1:name}() with (t: testing.Testing) {\n\tt.expect($0)\n}",
+    "description": "An @test function in a *.test.jog file"
+  },
+  "forrange": {
+    "prefix": "forrange",
+    "body": "for ${1:i} in ${2:0}..${3:n} {\n\t$0\n}",
+    "description": "A for loop over a range"
+  },
+  "forcond": {
+    "prefix": "forcond",
+    "body": "for ${1:cond} {\n\t$0\n}",
+    "description": "A while-style for loop"
+  },
+  "when": {
+    "prefix": "when",
+    "body": "when ${1:value} {\n\t${2:pattern} -> $0\n\telse -> ${3:default}\n}",
+    "description": "A when expression"
+  },
+  "scope": {
+    "prefix": "scope",
+    "body": "scope {\n\t$0\n}",
+    "description": "A structured-concurrency scope block"
+  },
+  "go": {
+    "prefix": "go",
+    "body": "go with (mem.heap()) {\n\t$0\n}",
+    "description": "Launch a coroutine with the heap allocator"
+  },
+  "import": {
+    "prefix": "import",
+    "body": "import ${1:std.io}",
+    "description": "Import a package"
+  },
+  "val": {
+    "prefix": "val",
+    "body": "val ${1:name} = $0",
+    "description": "Immutable binding"
+  },
+  "var": {
+    "prefix": "var",
+    "body": "var ${1:name}: ${2:Type} = $0",
+    "description": "Mutable binding with a type"
+  },
+  "extern": {
+    "prefix": "extern",
+    "body": "extern {\n\tfn ${1:name}(${2:params}): ${3:c.int}\n}",
+    "description": "Declare C functions"
+  }
+}
