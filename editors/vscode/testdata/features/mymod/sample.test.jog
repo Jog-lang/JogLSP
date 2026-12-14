@@ -1,0 +1,11 @@
+import std.testing
+
+@test
+fn alpha() with (t: testing.Testing) {
+    t.expect(true)
+}
+
+@test("beta does something")
+fn beta() with (t: testing.Testing) {
+    t.expect(true)
+}

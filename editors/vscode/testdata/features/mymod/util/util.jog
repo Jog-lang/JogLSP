@@ -1,0 +1,3 @@
+fn util_thing(): i64 {
+    return 42
+}

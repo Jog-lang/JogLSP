@@ -3,3 +3,5 @@
 **/.vscode/**
 *.vsix
 verify-p2.js
+verify-features.js
+testdata/**

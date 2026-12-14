@@ -1,0 +1,4 @@
+@test
+fn gamma() with (t: testing.Testing) {
+    t.expect(true)
+}
