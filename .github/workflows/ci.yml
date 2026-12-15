@@ -17,11 +17,11 @@ jobs:
           version: 0.14.1
 
       # The server spawns v2 `jog` for diagnostics — build JogCompiler v2 in the workspace.
-      - name: Checkout JogCompiler v2 (sibling build dep)
+      - name: Checkout JogCompiler develop (sibling build dep)
         uses: actions/checkout@v4
         with:
           repository: Jog-lang/JogCompiler
-          ref: v2
+          ref: develop
           path: JogCompiler
 
       - name: Build JogCompiler v2 (bindgen off)
